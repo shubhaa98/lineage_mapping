@@ -1,0 +1,1245 @@
+{
+  "tables": [
+    {
+      "table": "staging_db.customer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.account",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": "staging_db.customer.customer_id"
+        },
+        {
+          "name": "account_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "status",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.transaction",
+      "columns": [
+        {
+          "name": "account_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "txn_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.archived_customer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "name",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.archived_account",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": "core_db.archived_customer.customer_id"
+        },
+        {
+          "name": "account_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "status",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.archived_transaction",
+      "columns": [
+        {
+          "name": "account_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "txn_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.segmentation_rules",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.customer_region",
+      "columns": [
+        {
+          "name": "cust_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "active_flag",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.product_dim",
+      "columns": [
+        {
+          "name": "account_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.branch_dim",
+      "columns": [
+        {
+          "name": "account_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.merchant_dim",
+      "columns": [
+        {
+          "name": "merchant_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.risk_assessment",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "score",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "as_of_date",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "base_layer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "status",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "union_layer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "status",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "nested_layer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_count",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "last_txn_date",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "final_db.customer_summary",
+      "columns": [
+        {
+          "name": "customer_id",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "total_accounts",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "last_txn_date",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "risk_score",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "name"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer",
+          "column": "name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "account_type"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "account_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "status"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "status"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "txn_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "amount"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "amount"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "txn_type"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "txn_date"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "segment"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer",
+          "column": "segment"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "base_layer",
+        "column": "load_date"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "load_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "name"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "account_type"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "account_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "status"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "status"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "txn_id"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "amount"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "amount"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "txn_type"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "txn_date"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "segment"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "segment"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "load_date"
+      },
+      "sources": [
+        {
+          "table": "base_layer",
+          "column": "load_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_customer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "name"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_customer",
+          "column": "name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "account_type"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_account",
+          "column": "account_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "status"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_account",
+          "column": "status"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "txn_id"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "amount"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "amount"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "txn_type"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "union_layer",
+        "column": "txn_date"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "account_type"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "account_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "total_debit"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "amount"
+        },
+        {
+          "table": "union_layer",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "total_credit"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "amount"
+        },
+        {
+          "table": "union_layer",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "txn_count"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "segment_name"
+      },
+      "sources": [
+        {
+          "table": "core_db.segmentation_rules",
+          "column": "segment_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "region"
+      },
+      "sources": [
+        {
+          "table": "core_db.customer_region",
+          "column": "region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "last_txn_date"
+      },
+      "sources": [
+        {
+          "table": "union_layer",
+          "column": "txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "product_name"
+      },
+      "sources": [
+        {
+          "table": "core_db.product_dim",
+          "column": "product_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "product_category"
+      },
+      "sources": [
+        {
+          "table": "core_db.product_dim",
+          "column": "product_category"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "branch_name"
+      },
+      "sources": [
+        {
+          "table": "core_db.branch_dim",
+          "column": "branch_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "branch_region"
+      },
+      "sources": [
+        {
+          "table": "core_db.branch_dim",
+          "column": "branch_region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "nested_layer",
+        "column": "merchant_category"
+      },
+      "sources": [
+        {
+          "table": "core_db.merchant_dim",
+          "column": "merchant_category"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "total_accounts"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "total_debit"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "total_credit"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "total_credit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "last_txn_date"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "last_txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "segment_name"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "segment_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "region"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "product_name"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "product_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "product_category"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "product_category"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "branch_name"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "branch_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "branch_region"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "branch_region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "merchant_category"
+      },
+      "sources": [
+        {
+          "table": "nested_layer",
+          "column": "merchant_category"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "risk_score"
+      },
+      "sources": [
+        {
+          "table": "core_db.risk_assessment",
+          "column": "risk_score"
+        }
+      ]
+    }
+  ]
+}
