@@ -4,3 +4,21 @@ streamlit
 graphviz
 requests
 neo4j
+
+# LangChain Framework Requirements
+langchain>=0.0.350
+langchain-openai>=0.0.5
+openai>=1.3.0
+
+# Core dependencies
+pydantic>=2.0.0
+typing-extensions>=4.0.0
+
+# Optional: For enhanced functionality
+langchain-experimental>=0.0.40
+langchain-community>=0.0.10
+
+# Development and testing (optional)
+pytest>=7.0.0
+black>=23.0.0
+flake8>=6.0.0
