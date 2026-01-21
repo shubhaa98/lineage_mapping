@@ -1,0 +1,484 @@
+{
+  "tables": [
+    {
+      "table": "staging_db.account",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer associated with the account.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.customer_features_stage",
+      "columns": [
+        {
+          "name": "activity_band",
+          "description": "Activity level classification of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_limit_breach_flag",
+          "description": "Flag indicating if credit limit is breached.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "debit_limit_breach_flag",
+          "description": "Flag indicating if debit limit is breached.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_risk_band",
+          "description": "Risk classification of the merchant.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Geographical region of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "description": "Name of the customer segment.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total debit transactions for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_count",
+          "description": "Count of transactions for the customer.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.customer_score_stage",
+      "columns": [
+        {
+          "name": "activity_band",
+          "description": "Activity level classification of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_90d",
+          "description": "Total credit transactions in the last 90 days.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_limit_breach_flag",
+          "description": "Flag indicating if credit limit is breached.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "debit_90d",
+          "description": "Total debit transactions in the last 90 days.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_limit_breach_flag",
+          "description": "Flag indicating if debit limit is breached.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_spike_flag",
+          "description": "Flag indicating a significant spike in debit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "internal_behavior_score",
+          "description": "Score representing the internal behavior of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "last_txn_date_90d",
+          "description": "Date of the last transaction in the last 90 days.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_risk_band",
+          "description": "Risk classification of the merchant.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Geographical region of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "description": "Name of the customer segment.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total debit transactions for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_cnt_90d",
+          "description": "Count of transactions in the last 90 days.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_count",
+          "description": "Count of transactions for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_velocity_spike_flag",
+          "description": "Flag indicating a significant spike in transaction velocity.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.transaction",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for the account associated with the transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "description": "Amount of the transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "description": "Date when the transaction data was loaded.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "description": "Date when the transaction occurred.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_id",
+          "description": "Unique identifier for each transaction.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "description": "Type of transaction (e.g., DEBIT, CREDIT).",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "activity_band"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "activity_band"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "credit_90d"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "customer_id"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "credit_limit_breach_flag"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "credit_limit_breach_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "debit_90d"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "customer_id"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "debit_limit_breach_flag"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "debit_limit_breach_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "debit_spike_flag"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "avg_debit_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "std_debit_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "internal_behavior_score"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "activity_band"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "avg_debit_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "avg_txn_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "credit_limit_breach_flag"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "debit_limit_breach_flag"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "merchant_risk_band"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "std_debit_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "std_txn_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "total_debit"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "txn_count"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "last_txn_date_90d"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "customer_id"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "merchant_risk_band"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "merchant_risk_band"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "region"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "segment_name"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "segment_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "total_debit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "txn_cnt_90d"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "customer_id"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "txn_count"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "txn_count"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_score_stage",
+        "column": "txn_velocity_spike_flag"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "avg_txn_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "std_txn_peer"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "txn_count"
+        }
+      ]
+    }
+  ]
+}

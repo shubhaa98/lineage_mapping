@@ -1,0 +1,459 @@
+{
+  "tables": [
+    {
+      "table": "staging_db.customer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.account",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "description": "Type of the account, e.g., savings or checking.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.transaction",
+      "columns": [
+        {
+          "name": "txn_id",
+          "description": "Unique identifier for each transaction.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "description": "Type of transaction, e.g., debit or credit.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "description": "Monetary amount of the transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "description": "Date when the transaction occurred.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.nested_layer_stage",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "description": "Type of the account, e.g., savings or checking.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total amount of debit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "description": "Total amount of credit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_count",
+          "description": "Count of distinct transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "description": "Name of the customer segment.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Region associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "last_txn_date",
+          "description": "Date of the last transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "description": "Name of the product associated with the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "description": "Category of the product associated with the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "description": "Name of the branch associated with the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "description": "Region of the branch associated with the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "description": "Category of the merchant for the transaction.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.segmentation_rules",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "description": "Name of the customer segment.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.customer_region",
+      "columns": [
+        {
+          "name": "cust_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Region associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "active_flag",
+          "description": "Indicates if the customer is active.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.product_dim",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "description": "Name of the product associated with the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "description": "Category of the product associated with the account.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.branch_dim",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "description": "Name of the branch associated with the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "description": "Region of the branch associated with the account.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.merchant_dim",
+      "columns": [
+        {
+          "name": "merchant_id",
+          "description": "Unique identifier for each merchant.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "description": "Category of the merchant.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.customer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "account_type"
+      },
+      "sources": [
+        {
+          "table": "staging_db.account",
+          "column": "account_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "total_debit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "amount"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "total_credit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "amount"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "txn_count"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "segment_name"
+      },
+      "sources": [
+        {
+          "table": "core_db.segmentation_rules",
+          "column": "segment_name"
+        },
+        {
+          "table": "staging_db.customer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "region"
+      },
+      "sources": [
+        {
+          "table": "core_db.customer_region",
+          "column": "region"
+        },
+        {
+          "table": "staging_db.customer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "last_txn_date"
+      },
+      "sources": [
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "product_name"
+      },
+      "sources": [
+        {
+          "table": "core_db.product_dim",
+          "column": "product_name"
+        },
+        {
+          "table": "staging_db.account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "product_category"
+      },
+      "sources": [
+        {
+          "table": "core_db.product_dim",
+          "column": "product_category"
+        },
+        {
+          "table": "staging_db.account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "branch_name"
+      },
+      "sources": [
+        {
+          "table": "core_db.branch_dim",
+          "column": "branch_name"
+        },
+        {
+          "table": "staging_db.account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "branch_region"
+      },
+      "sources": [
+        {
+          "table": "core_db.branch_dim",
+          "column": "branch_region"
+        },
+        {
+          "table": "staging_db.account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "merchant_category"
+      },
+      "sources": [
+        {
+          "table": "core_db.merchant_dim",
+          "column": "merchant_category"
+        },
+        {
+          "table": "staging_db.transaction",
+          "column": "txn_id"
+        }
+      ]
+    }
+  ]
+}

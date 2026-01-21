@@ -1,0 +1,345 @@
+{
+  "tables": [
+    {
+      "table": "staging_db.nested_layer_stage",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account associated with a customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total debit amount for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "description": "Total credit amount for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "last_txn_date",
+          "description": "Date of the last transaction made by the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "description": "Segment classification of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Geographical region of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "description": "Name of the product associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "description": "Category of the product associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "description": "Name of the branch where the customer is associated.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "description": "Region of the branch where the customer is associated.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "description": "Category of the merchant associated with the customer.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.risk_assessment",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer in risk assessment.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "score",
+          "description": "Risk score assigned to the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "as_of_date",
+          "description": "Date when the risk score was assessed.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "final_db.customer_summary",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "total_accounts",
+          "description": "Total number of accounts associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total debit amount for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "description": "Total credit amount for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "last_txn_date",
+          "description": "Date of the last transaction made by the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment_name",
+          "description": "Segment classification of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Geographical region of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_name",
+          "description": "Name of the product associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "product_category",
+          "description": "Category of the product associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_name",
+          "description": "Name of the branch where the customer is associated.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "branch_region",
+          "description": "Region of the branch where the customer is associated.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_category",
+          "description": "Category of the merchant associated with the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "risk_score",
+          "description": "Risk score assigned to the customer.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "total_accounts"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "total_debit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "total_credit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_credit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "last_txn_date"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "last_txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "segment_name"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "segment_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "region"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "product_name"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "product_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "product_category"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "product_category"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "branch_name"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "branch_name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "branch_region"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "branch_region"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "merchant_category"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "merchant_category"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_summary",
+        "column": "risk_score"
+      },
+      "sources": [
+        {
+          "table": "core_db.risk_assessment",
+          "column": "risk_score"
+        }
+      ]
+    }
+  ]
+}

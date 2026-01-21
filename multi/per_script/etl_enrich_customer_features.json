@@ -1,0 +1,452 @@
+{
+  "tables": [
+    {
+      "table": "core_db.account_limits",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "active_flag",
+          "description": "Indicates if the account limit is active.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "daily_credit_limit",
+          "description": "Daily limit for credit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "daily_debit_limit",
+          "description": "Daily limit for debit transactions.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.fx_rates",
+      "columns": [
+        {
+          "name": "as_of_date",
+          "description": "Date of the exchange rate.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "currency_code",
+          "description": "Currency code for the exchange rate.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "rate_to_usd",
+          "description": "Exchange rate to USD.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.merchant_category_risk_map",
+      "columns": [
+        {
+          "name": "merchant_category",
+          "description": "Category of the merchant.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "merchant_risk_band",
+          "description": "Risk classification of the merchant category.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "core_db.region_currency_map",
+      "columns": [
+        {
+          "name": "active_flag",
+          "description": "Indicates if the region currency mapping is active.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "currency_code",
+          "description": "Currency code for the region.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "region",
+          "description": "Geographical region identifier.",
+          "pk": true,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.customer_features_stage",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "activity_band",
+          "description": "Activity level classification based on transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "avg_txn_amount",
+          "description": "Average transaction amount for the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_limit_breach_flag",
+          "description": "Flag indicating if credit limit is breached.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_to_debit_ratio",
+          "description": "Ratio of credit to debit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "currency_code",
+          "description": "Currency code for the region.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "daily_credit_limit",
+          "description": "Daily limit for credit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "daily_debit_limit",
+          "description": "Daily limit for debit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_limit_breach_flag",
+          "description": "Flag indicating if debit limit is breached.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "merchant_risk_band",
+          "description": "Risk classification of the merchant category.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "net_flow",
+          "description": "Net flow of transactions for the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "net_flow_usd",
+          "description": "Net flow converted to USD.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "rate_to_usd",
+          "description": "Exchange rate to USD.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "description": "Total credit transactions for the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total debit transactions for the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_count",
+          "description": "Count of transactions for the account.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.nested_layer_stage",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "total_credit",
+          "description": "Total credit transactions for the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "total_debit",
+          "description": "Total debit transactions for the account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_count",
+          "description": "Count of transactions for the account.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "activity_band"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "txn_count"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "avg_txn_amount"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_credit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "txn_count"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "credit_limit_breach_flag"
+      },
+      "sources": [
+        {
+          "table": "core_db.account_limits",
+          "column": "daily_credit_limit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_credit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "credit_to_debit_ratio"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_credit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "currency_code"
+      },
+      "sources": [
+        {
+          "table": "core_db.region_currency_map",
+          "column": "currency_code"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "daily_credit_limit"
+      },
+      "sources": [
+        {
+          "table": "core_db.account_limits",
+          "column": "daily_credit_limit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "daily_debit_limit"
+      },
+      "sources": [
+        {
+          "table": "core_db.account_limits",
+          "column": "daily_debit_limit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "debit_limit_breach_flag"
+      },
+      "sources": [
+        {
+          "table": "core_db.account_limits",
+          "column": "daily_debit_limit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "merchant_risk_band"
+      },
+      "sources": [
+        {
+          "table": "core_db.merchant_category_risk_map",
+          "column": "merchant_risk_band"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "net_flow"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_credit"
+        },
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "net_flow_usd"
+      },
+      "sources": [
+        {
+          "table": "core_db.fx_rates",
+          "column": "rate_to_usd"
+        },
+        {
+          "table": "staging_db.customer_features_stage",
+          "column": "net_flow"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "rate_to_usd"
+      },
+      "sources": [
+        {
+          "table": "core_db.fx_rates",
+          "column": "rate_to_usd"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "total_credit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_credit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "total_debit"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "total_debit"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.customer_features_stage",
+        "column": "txn_count"
+      },
+      "sources": [
+        {
+          "table": "staging_db.nested_layer_stage",
+          "column": "txn_count"
+        }
+      ]
+    }
+  ]
+}

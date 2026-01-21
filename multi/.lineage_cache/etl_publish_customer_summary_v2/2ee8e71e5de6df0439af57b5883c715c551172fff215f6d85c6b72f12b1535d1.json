@@ -1,0 +1,314 @@
+{
+  "tables": [
+    {
+      "table": "final_db.customer_alerts",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "internal_behavior_score",
+          "description": "Score indicating customer behavior based on internal metrics.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "risk_score",
+          "description": "Overall risk assessment score for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "official_risk_score",
+          "description": "Officially assigned risk score for compliance purposes.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "pep_flag",
+          "description": "Indicates if the customer is a politically exposed person.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "aml_risk_rating",
+          "description": "Rating indicating the risk of money laundering activities.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_limit_breach_flag",
+          "description": "Flag indicating if the customer breached their debit limit.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_limit_breach_flag",
+          "description": "Flag indicating if the customer breached their credit limit.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_spike_flag",
+          "description": "Flag indicating a sudden spike in debit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_velocity_spike_flag",
+          "description": "Flag indicating a sudden spike in transaction velocity.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "description": "Date when the data was loaded into the system.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "alert_reason",
+          "description": "Reason for alert based on risk assessment criteria.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "final_db.customer_summary_v2",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "internal_behavior_score",
+          "description": "Score indicating customer behavior based on internal metrics.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "risk_score",
+          "description": "Overall risk assessment score for the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "official_risk_score",
+          "description": "Officially assigned risk score for compliance purposes.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "pep_flag",
+          "description": "Indicates if the customer is a politically exposed person.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "aml_risk_rating",
+          "description": "Rating indicating the risk of money laundering activities.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_limit_breach_flag",
+          "description": "Flag indicating if the customer breached their debit limit.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "credit_limit_breach_flag",
+          "description": "Flag indicating if the customer breached their credit limit.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "debit_spike_flag",
+          "description": "Flag indicating a sudden spike in debit transactions.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_velocity_spike_flag",
+          "description": "Flag indicating a sudden spike in transaction velocity.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "description": "Date when the data was loaded into the system.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "internal_behavior_score"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "internal_behavior_score"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "risk_score"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "risk_score"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "official_risk_score"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "official_risk_score"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "pep_flag"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "pep_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "aml_risk_rating"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "aml_risk_rating"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "debit_limit_breach_flag"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "debit_limit_breach_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "credit_limit_breach_flag"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "credit_limit_breach_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "debit_spike_flag"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "debit_spike_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "txn_velocity_spike_flag"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "txn_velocity_spike_flag"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "load_date"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "load_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "final_db.customer_alerts",
+        "column": "alert_reason"
+      },
+      "sources": [
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "pep_flag"
+        },
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "aml_risk_rating"
+        },
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "internal_behavior_score"
+        },
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "debit_spike_flag"
+        },
+        {
+          "table": "final_db.customer_summary_v2",
+          "column": "txn_velocity_spike_flag"
+        }
+      ]
+    }
+  ]
+}

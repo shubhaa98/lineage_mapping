@@ -1,0 +1,296 @@
+{
+  "tables": [
+    {
+      "table": "staging_db.customer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "name",
+          "description": "Full name of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment",
+          "description": "Market segment the customer belongs to.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.account",
+      "columns": [
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "customer_id",
+          "description": "Identifier linking account to customer.",
+          "pk": false,
+          "fk": "staging_db.customer.customer_id"
+        },
+        {
+          "name": "account_type",
+          "description": "Type of the account (e.g., savings, checking).",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "status",
+          "description": "Current status of the account (active, inactive).",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.transaction",
+      "columns": [
+        {
+          "name": "txn_id",
+          "description": "Unique identifier for each transaction.",
+          "pk": true,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "description": "Identifier linking transaction to account.",
+          "pk": false,
+          "fk": "staging_db.account.account_id"
+        },
+        {
+          "name": "amount",
+          "description": "Monetary amount of the transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "description": "Type of transaction (e.g., debit, credit).",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "description": "Date when the transaction occurred.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    },
+    {
+      "table": "staging_db.nested_layer_stage",
+      "columns": [
+        {
+          "name": "customer_id",
+          "description": "Unique identifier for each customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "name",
+          "description": "Full name of the customer.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_id",
+          "description": "Unique identifier for each account.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "account_type",
+          "description": "Type of the account (e.g., savings, checking).",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "status",
+          "description": "Current status of the account (active, inactive).",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_id",
+          "description": "Unique identifier for each transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "amount",
+          "description": "Monetary amount of the transaction.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_type",
+          "description": "Type of transaction (e.g., debit, credit).",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "txn_date",
+          "description": "Date when the transaction occurred.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "segment",
+          "description": "Market segment the customer belongs to.",
+          "pk": false,
+          "fk": null
+        },
+        {
+          "name": "load_date",
+          "description": "Date when the data was loaded into the table.",
+          "pk": false,
+          "fk": null
+        }
+      ]
+    }
+  ],
+  "lineage": [
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "customer_id"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_customer",
+          "column": "customer_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "name"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_customer",
+          "column": "name"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "account_id"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_account",
+          "column": "account_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "account_type"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_account",
+          "column": "account_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "status"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_account",
+          "column": "status"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "txn_id"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "txn_id"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "amount"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "amount"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "txn_type"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "txn_type"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "txn_date"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_transaction",
+          "column": "txn_date"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "segment"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_customer",
+          "column": "segment"
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "staging_db.nested_layer_stage",
+        "column": "load_date"
+      },
+      "sources": [
+        {
+          "table": "core_db.archived_customer",
+          "column": "load_date"
+        }
+      ]
+    }
+  ]
+}
